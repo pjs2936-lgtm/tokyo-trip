@@ -1,4 +1,4 @@
-var V='tokyo-f5d16e39',F=['./','img/abura.jpg','img/ameyoko.jpg','img/azabudai.jpg','img/carhartt.jpg','img/daimon.jpg','img/firekids.jpg','img/ginzanine.jpg','img/hotel.jpg','img/kamakura.jpg','img/kiddyland.jpg','img/motomura.jpg','img/ogikubo.jpg','img/omoide.jpg','img/omotesando.jpg','img/rokurinsha.jpg','img/shiba.jpg','img/shibuya.jpg','img/tocho.jpg','img/tomato.jpg','img/tower.jpg'];
+var V='tokyo-d66b7af2',F=['./'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('tokyo-')===0&&x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
